@@ -85,5 +85,9 @@ alternate exchange semantics `routing_graph_delivers_expected` expects
 (`lavinmq-quirks.md` #6). A LavinMQ change to them sets it in the job's
 `env` instead of waiting for a new release.
 
+`QC_MQTT_QOS2=1` expects MQTT QoS 2 support (`lavinmq-quirks.md` #19,
+#20). A LavinMQ change that adds it, like cloudamqp/lavinmq#2236, sets it
+in the job's `env` instead of waiting for a new release.
+
 Each run leaves `qc-*` vhosts behind, which doesn't matter on a
 throwaway CI broker.
