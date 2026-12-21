@@ -52,11 +52,15 @@ cargo test headers                                 # only tests whose name conta
 cargo test -- --ignored                            # only the known-bug tests
 QUICKCHECK_TESTS=20 cargo test                     # fewer cases per property
 QC_AE_MODE=per-exchange cargo test routing_graph   # RabbitMQ's alternate exchange semantics
+QC_MQTT_QOS2=1 cargo test mqtt                     # broker with MQTT QoS 2
 ```
 
 `QC_AE_MODE` picks when `routing::simulate` expects an alternate
 exchange to fire: `per-pass` (default, LavinMQ main) or `per-exchange`
 (RabbitMQ, cloudamqp/lavinmq#2376). See `lavinmq-quirks.md` #6.
+
+`QC_MQTT_QOS2=1` expects MQTT QoS 2 support (cloudamqp/lavinmq#2236).
+Unset, the QoS tests model LavinMQ main. See `lavinmq-quirks.md` #19 and #20.
 
 Tests run in parallel against one broker. Each test function gets its own
 vhost, `qc-<test name>`, which is deleted and recreated the first time the
@@ -77,8 +81,6 @@ still open. They fail until the bug is fixed:
 | --- | --- |
 | `consistent_hash_survives_policy_change` | [cloudamqp/lavinmq#2300](https://github.com/cloudamqp/lavinmq/issues/2300) |
 | `topic_trailing_empty_word_routes` | [cloudamqp/lavinmq#2310](https://github.com/cloudamqp/lavinmq/issues/2310) |
-| `mqtt_qos2_publish_gets_pubrec` | [cloudamqp/lavinmq#2314](https://github.com/cloudamqp/lavinmq/issues/2314) |
-| `mqtt_qos0_publish_is_delivered_at_qos0` | [cloudamqp/lavinmq#2315](https://github.com/cloudamqp/lavinmq/issues/2315) |
 
 Two headers-exchange inconsistencies are filed as
 [#2301](https://github.com/cloudamqp/lavinmq/issues/2301) and
